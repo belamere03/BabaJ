@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Receipt - Warranty Baba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="scan.css">
+</head>
+<body>
+    <div class="scan-container">
+        <!-- Header -->
+        <header class="scan-header">
+            <button class="back-btn" id="backBtn" data-testid="back-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span>Back</span>
+            </button>
+            <div class="header-logo">
+                <img src="/Logo.png" alt="Warranty Baba Logo" class="header-logo-image">
+                <span class="header-logo-text">Warranty Baba</span>
+            </div>
+            <div class="header-spacer"></div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="scan-main">
+            <div class="scan-title-section">
+                <h1 class="scan-title">Scan Receipt</h1>
+                <p class="scan-subtitle">Upload or capture a receipt image to extract text</p>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection" data-testid="upload-section">
+                <div class="upload-area" id="uploadArea" data-testid="upload-area">
+                    <div class="upload-icon">📸</div>
+                    <h3 class="upload-title">Upload Receipt Image</h3>
+                    <p class="upload-description">Click to browse or drag and drop an image</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden data-testid="file-input">
+                    <button class="upload-btn" id="uploadBtn" data-testid="upload-btn">Choose File</button>
+                    <button class="camera-btn" id="cameraBtn" data-testid="camera-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        Take Photo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section" id="previewSection" style="display: none;" data-testid="preview-section">
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <h3>Receipt Image</h3>
+                        <button class="change-image-btn" id="changeImageBtn" data-testid="change-image-btn">Change Image</button>
+                    </div>
+                    <div class="image-preview-container">
+                        <img id="previewImage" alt="Receipt preview" data-testid="preview-image">
+                    </div>
+                </div>
+
+                <!-- Processing Status -->
+                <div class="processing-status" id="processingStatus" style="display: none;" data-testid="processing-status">
+                    <div class="spinner"></div>
+                    <p class="processing-text">Extracting text from image...</p>
+                    <p class="processing-subtext" id="progressText">Initializing OCR...</p>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="resultsSection" style="display: none;" data-testid="results-section">
+                    <div class="results-header">
+                        <h3>Extracted Text</h3>
+                        <div class="results-actions">
+                            <button class="copy-btn" id="copyBtn" data-testid="copy-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                            <button class="download-btn" id="downloadBtn" data-testid="download-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                    <div class="extracted-text-container">
+                        <pre id="extractedText" data-testid="extracted-text"></pre>
+                    </div>
+                </div>
+
+                <!-- Error Section -->
+                <div class="error-section" id="errorSection" style="display: none;" data-testid="error-section">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Extraction Failed</h3>
+                    <p id="errorMessage" data-testid="error-message">Unable to extract text from the image. Please try another image.</p>
+                    <button class="retry-btn" id="retryBtn" data-testid="retry-btn">Try Another Image</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Tesseract.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="scan.js"></script>
+</body>
+</html>
